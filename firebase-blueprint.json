@@ -1,0 +1,146 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered passenger or user account in the shared Lanka Ride system.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "passengerId": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^LRP-[A-Z0-9]{6,12}$" },
+        "role": { "type": "string", "enum": ["customer"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 0, "maxLength": 160 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 24 },
+        "photoUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "preferredLanguage": { "type": "string", "enum": ["en", "si"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "passengerId", "role", "name", "email", "phone", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Driver record shared with Lanka Ride Driver and Admin apps.",
+      "type": "object",
+      "properties": {
+        "driverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 4, "maxLength": 24 },
+        "photoUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "rating": { "type": "number" },
+        "totalTrips": { "type": "number" },
+        "vehicleType": { "type": "string", "enum": ["bike", "threewheel"] },
+        "vehicleNumber": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "vehicleModel": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "isOnline": { "type": "boolean" },
+        "isAvailable": { "type": "boolean" },
+        "location": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["driverId", "name", "phone", "rating", "vehicleType", "vehicleNumber", "isOnline", "isAvailable", "location", "updatedAt"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Registered vehicle record shared with Driver and Admin apps.",
+      "type": "object",
+      "properties": {
+        "vehicleId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "driverId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["bike", "threewheel"] },
+        "registrationNumber": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "color": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "verified": { "type": "boolean" }
+      },
+      "required": ["vehicleId", "driverId", "type", "registrationNumber", "verified"]
+    },
+    "Ride": {
+      "title": "Ride",
+      "description": "Ride booking and live trip state shared across Passenger, Driver, and Admin apps.",
+      "type": "object",
+      "properties": {
+        "rideId": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^LR-[A-Z0-9]{6,12}$" },
+        "passengerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "passengerId": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^LRP-[A-Z0-9]{6,12}$" },
+        "passengerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "passengerPhone": { "type": "string", "minLength": 0, "maxLength": 24 },
+        "vehicleType": { "type": "string", "enum": ["bike", "threewheel"] },
+        "pickup": { "type": "object" },
+        "destination": { "type": "object" },
+        "distanceKm": { "type": "number" },
+        "estimatedDurationMin": { "type": "number" },
+        "estimatedFareLkr": { "type": "number" },
+        "finalFareLkr": { "type": "number" },
+        "currency": { "type": "string", "enum": ["LKR"] },
+        "status": { "type": "string", "enum": ["searching", "accepted", "arriving", "started", "completed", "cancelled"] },
+        "dispatchWave": { "type": "number" },
+        "requestedDriverIds": { "type": "array" },
+        "dispatchExpiresAt": { "type": "string", "format": "date-time" },
+        "driverId": { "type": "string", "maxLength": 128 },
+        "driverName": { "type": "string", "maxLength": 100 },
+        "driverPhone": { "type": "string", "maxLength": 24 },
+        "driverPhoto": { "type": "string", "maxLength": 500 },
+        "driverRating": { "type": "number" },
+        "vehicleNumber": { "type": "string", "maxLength": 32 },
+        "driverLocation": { "type": "object" },
+        "cancelReason": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "rideId",
+        "passengerUid",
+        "passengerId",
+        "passengerName",
+        "passengerPhone",
+        "vehicleType",
+        "pickup",
+        "destination",
+        "distanceKm",
+        "estimatedDurationMin",
+        "estimatedFareLkr",
+        "finalFareLkr",
+        "currency",
+        "status",
+        "dispatchWave",
+        "requestedDriverIds",
+        "dispatchExpiresAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Administrator registry for Lanka Ride Admin Web App.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] }
+      },
+      "required": ["uid", "email", "role"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Passenger profiles stored under their Firebase Auth UID with role = 'customer'."
+    },
+    "/drivers/{driverId}": {
+      "schema": { "$ref": "#/entities/Driver" },
+      "description": "Driver availability, ratings, and GPS location updated by Lanka Ride Driver App."
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Registered vehicles associated with drivers."
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/entities/Ride" },
+      "description": "Shared ride booking requests and live trip tracking documents."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Protected admin identities."
+    }
+  }
+}

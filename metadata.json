@@ -1,0 +1,6 @@
+{
+  "name": "LANKA RIDE PASSENGER",
+  "description": "Sri Lanka's modern ride-hailing passenger web app for instant Bike and Threewheel rides with live GPS tracking and LKR fare estimates.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
